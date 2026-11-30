@@ -3,9 +3,11 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import ObatForm from "../components/ObatForm";
 import { API_BASE_URL } from "../constants/obatOptions";
+import { useToast } from "../context/ToastContext";
 
 const TambahObat = () => {
   const navigate = useNavigate();
+  const { showToast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({
@@ -36,7 +38,8 @@ const TambahObat = () => {
         stok: Number(formData.stok),
         stok_minimal: Number(formData.stok_minimal),
       });
-      navigate("/");
+      showToast(`"${formData.nama_obat}" berhasil ditambahkan`);
+      navigate("/inventaris");
     } catch (err) {
       setErrorMessage(
         err.response?.data?.message || "Gagal menyimpan data obat."

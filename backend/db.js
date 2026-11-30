@@ -40,6 +40,18 @@ function initDatabase() {
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
 
+    CREATE TABLE IF NOT EXISTS batch_obat (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      obat_id INT NOT NULL,
+      nomor_batch VARCHAR(50) NOT NULL,
+      stok INT NOT NULL DEFAULT 0,
+      tanggal_kadaluarsa DATE NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      CONSTRAINT fk_batch_obat
+        FOREIGN KEY (obat_id) REFERENCES obat(id)
+        ON DELETE CASCADE
+    );
+
     CREATE TABLE IF NOT EXISTS riwayat_stok (
       id INT AUTO_INCREMENT PRIMARY KEY,
       obat_id INT NOT NULL,
@@ -60,35 +72,21 @@ function initDatabase() {
       return;
     }
 
-    bootstrapConn.query("SELECT COUNT(*) AS total FROM obat", (countErr, rows) => {
-      if (countErr) {
-        console.error("Gagal mengecek data awal obat:", countErr.message);
-        bootstrapConn.end();
-        return;
-      }
+    const syncBatchesSql = `
+      INSERT INTO batch_obat (obat_id, nomor_batch, stok, tanggal_kadaluarsa)
+      SELECT o.id, CONCAT('BATCH-', LPAD(o.id, 4, '0')), o.stok, o.tanggal_kadaluarsa
+      FROM obat o
+      LEFT JOIN batch_obat b ON b.obat_id = o.id
+      WHERE b.id IS NULL;
+    `;
 
-      if (rows[0].total === 0) {
-        const seedSql = `
-          INSERT INTO obat (kode_obat, nama_obat, kategori, satuan, harga, stok, stok_minimal, tanggal_kadaluarsa, supplier)
-          VALUES
-            ('OBT-001', 'Paracetamol 500mg', 'Tablet', 'Strip', 5500, 120, 20, '2027-08-15', 'PT Kimia Farma'),
-            ('OBT-002', 'Amoxicillin 500mg', 'Kapsul', 'Strip', 12000, 15, 20, '2027-03-10', 'PT Kalbe Farma'),
-            ('OBT-003', 'OBH Combi Batuk Flu 100ml', 'Sirup', 'Botol', 18500, 42, 10, '2027-01-20', 'PT Combiphar'),
-            ('OBT-004', 'Betadine Antiseptic 30ml', 'Lainnya', 'Botol', 24000, 8, 10, '2026-12-15', 'PT Mahakam Beta Farma'),
-            ('OBT-005', 'Hydrocortisone Cream 2.5%', 'Salep', 'Tube', 14500, 0, 10, '2027-05-30', 'PT Sanbe Farma');
-        `;
-        bootstrapConn.query(seedSql, (seedErr) => {
-          if (seedErr) {
-            console.error("Gagal mengisi data awal obat:", seedErr.message);
-          } else {
-            console.log("Database & data awal inventaris obat siap.");
-          }
-          bootstrapConn.end();
-        });
+    bootstrapConn.query(syncBatchesSql, (syncErr) => {
+      if (syncErr) {
+        console.error("Gagal sinkronisasi batch awal:", syncErr.message);
       } else {
-        console.log("Koneksi database inventaris_obat_db berhasil.");
-        bootstrapConn.end();
+        console.log("Koneksi database & tabel multi-batch siap.");
       }
+      bootstrapConn.end();
     });
   });
 }

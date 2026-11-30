@@ -1,7 +1,16 @@
+import axios from "axios";
+
 const API_HOST =
   typeof window !== "undefined" ? window.location.hostname : "localhost";
 
 export const API_BASE_URL = `http://${API_HOST}:3001/api/obat`;
+
+export const fetcher = async (url) => {
+  const response = await axios.get(url, {
+    headers: { Accept: "application/json" },
+  });
+  return response.data;
+};
 
 export const KATEGORI_OBAT = [
   "Tablet",

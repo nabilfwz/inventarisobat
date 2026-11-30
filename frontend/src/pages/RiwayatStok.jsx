@@ -1,20 +1,23 @@
-import React from "react";
-import axios from "axios";
+import React, { useMemo, useState } from "react";
 import useSWR from "swr";
 import { Link } from "react-router-dom";
-import { API_BASE_URL } from "../constants/obatOptions";
-
-const fetcher = async (url) => {
-  const res = await axios.get(url);
-  return res.data;
-};
+import Pagination from "../components/Pagination";
+import { API_BASE_URL, fetcher } from "../constants/obatOptions";
 
 const RiwayatStok = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(15);
   const { data, error, isLoading } = useSWR(`${API_BASE_URL}/riwayat`, fetcher);
+
+  const paginatedRows = useMemo(() => {
+    if (!data) return [];
+    const start = (currentPage - 1) * pageSize;
+    return data.slice(start, start + pageSize);
+  }, [data, currentPage, pageSize]);
 
   if (error) {
     return (
-      <div className="mx-auto mt-12 max-w-md rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center">
+      <div className="mx-auto mt-12 max-w-md rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center shadow-sm">
         <p className="text-base font-semibold text-rose-700">
           Gagal Memuat Riwayat Stok
         </p>
@@ -26,29 +29,29 @@ const RiwayatStok = () => {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Riwayat Mutasi Stok Obat
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Catatan transaksi obat masuk dan keluar terbaru.
+            Catatan transaksi obat masuk dan keluar (termasuk potongan batch FEFO).
           </p>
         </div>
         <Link
-          to="/"
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
+          to="/inventaris"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
         >
-          ← Kembali ke Daftar Obat
+          ← Ke Daftar Inventaris
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-sky-100 bg-sky-50/70 text-xs font-semibold uppercase tracking-wider text-sky-900">
+              <tr className="border-b border-emerald-100 bg-emerald-50/70 text-xs font-semibold uppercase tracking-wider text-emerald-900">
                 <th scope="col" className="w-16 px-6 py-4 text-center">
                   No
                 </th>
@@ -79,7 +82,7 @@ const RiwayatStok = () => {
                   </tr>
                 ))}
 
-              {!isLoading && data.length === 0 && (
+              {!isLoading && paginatedRows.length === 0 && (
                 <tr>
                   <td
                     colSpan={6}
@@ -91,10 +94,10 @@ const RiwayatStok = () => {
               )}
 
               {!isLoading &&
-                data.map((row, idx) => (
-                  <tr key={row.id} className="hover:bg-sky-50/40">
+                paginatedRows.map((row, idx) => (
+                  <tr key={row.id} className="hover:bg-emerald-50/30">
                     <td className="px-6 py-4 text-center text-slate-400">
-                      {idx + 1}
+                      {(currentPage - 1) * pageSize + idx + 1}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4 text-xs text-slate-500">
                       {new Date(row.tanggal).toLocaleString("id-ID")}
@@ -128,6 +131,17 @@ const RiwayatStok = () => {
             </tbody>
           </table>
         </div>
+
+        <Pagination
+          totalItems={data ? data.length : 0}
+          currentPage={currentPage}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setCurrentPage(1);
+          }}
+        />
       </div>
     </div>
   );

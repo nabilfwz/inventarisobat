@@ -16,6 +16,18 @@ CREATE TABLE IF NOT EXISTS obat (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS batch_obat (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  obat_id INT NOT NULL,
+  nomor_batch VARCHAR(50) NOT NULL,
+  stok INT NOT NULL DEFAULT 0,
+  tanggal_kadaluarsa DATE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_batch_obat
+    FOREIGN KEY (obat_id) REFERENCES obat(id)
+    ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS riwayat_stok (
   id INT AUTO_INCREMENT PRIMARY KEY,
   obat_id INT NOT NULL,
@@ -27,11 +39,3 @@ CREATE TABLE IF NOT EXISTS riwayat_stok (
     FOREIGN KEY (obat_id) REFERENCES obat(id)
     ON DELETE CASCADE
 );
-
-INSERT INTO obat (kode_obat, nama_obat, kategori, satuan, harga, stok, stok_minimal, tanggal_kadaluarsa, supplier)
-VALUES
-  ('OBT-001', 'Paracetamol 500mg', 'Tablet', 'Strip', 5500, 120, 20, '2027-08-15', 'PT Kimia Farma'),
-  ('OBT-002', 'Amoxicillin 500mg', 'Kapsul', 'Strip', 12000, 15, 20, '2027-03-10', 'PT Kalbe Farma'),
-  ('OBT-003', 'OBH Combi Batuk Flu 100ml', 'Sirup', 'Botol', 18500, 42, 10, '2027-01-20', 'PT Combiphar'),
-  ('OBT-004', 'Betadine Antiseptic 30ml', 'Lainnya', 'Botol', 24000, 8, 10, '2026-12-15', 'PT Mahakam Beta Farma'),
-  ('OBT-005', 'Hydrocortisone Cream 2.5%', 'Salep', 'Tube', 14500, 0, 10, '2027-05-30', 'PT Sanbe Farma');

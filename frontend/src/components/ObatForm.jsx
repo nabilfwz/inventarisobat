@@ -17,8 +17,8 @@ const ObatForm = ({
     <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
       <div className="mb-6">
         <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-sky-600"
+          to="/inventaris"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-emerald-600"
         >
           <svg
             className="h-4 w-4"
@@ -33,12 +33,12 @@ const ObatForm = ({
               d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
             />
           </svg>
-          Kembali ke Daftar Obat
+          Kembali ke Daftar Inventaris
         </Link>
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-sky-100 bg-sky-50/70 px-6 py-5 sm:px-8">
+        <div className="flex items-center justify-between border-b border-emerald-100 bg-emerald-50/70 px-6 py-5 sm:px-8">
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-800">
               {title}
@@ -46,7 +46,7 @@ const ObatForm = ({
             <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
           </div>
           {badge && (
-            <span className="rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-xs font-semibold text-sky-700">
+            <span className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-xs font-semibold text-emerald-700">
               {badge}
             </span>
           )}
@@ -78,7 +78,7 @@ const ObatForm = ({
                 onChange={onChange}
                 placeholder="Contoh: OBT-006"
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               />
             </div>
 
@@ -97,7 +97,7 @@ const ObatForm = ({
                 onChange={onChange}
                 placeholder="Contoh: Paracetamol 500mg"
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               />
             </div>
           </div>
@@ -116,7 +116,7 @@ const ObatForm = ({
                 value={formData.kategori}
                 onChange={onChange}
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               >
                 {KATEGORI_OBAT.map((kat) => (
                   <option key={kat} value={kat}>
@@ -139,7 +139,7 @@ const ObatForm = ({
                 value={formData.satuan}
                 onChange={onChange}
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               >
                 {SATUAN_OBAT.map((sat) => (
                   <option key={sat} value={sat}>
@@ -171,7 +171,7 @@ const ObatForm = ({
                   onChange={onChange}
                   placeholder="0"
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-sm text-slate-800 placeholder-slate-400 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-sm text-slate-800 placeholder-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
                 />
               </div>
             </div>
@@ -192,7 +192,7 @@ const ObatForm = ({
                 onChange={onChange}
                 placeholder="0"
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               />
             </div>
 
@@ -212,7 +212,7 @@ const ObatForm = ({
                 onChange={onChange}
                 placeholder="10"
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               />
             </div>
           </div>
@@ -232,7 +232,7 @@ const ObatForm = ({
                 value={formData.tanggal_kadaluarsa}
                 onChange={onChange}
                 required
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               />
             </div>
 
@@ -250,14 +250,14 @@ const ObatForm = ({
                 value={formData.supplier}
                 onChange={onChange}
                 placeholder="Contoh: PT Kimia Farma"
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10"
               />
             </div>
           </div>
 
           <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
             <Link
-              to="/"
+              to="/inventaris"
               className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-800"
             >
               Batal
@@ -265,7 +265,7 @@ const ObatForm = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sky-200 transition hover:bg-sky-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <svg
                 className="h-4 w-4"
